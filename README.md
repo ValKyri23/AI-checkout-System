@@ -1,92 +1,190 @@
-# AI-checkout-System
+# 🍫 Snack-O-Pia : AI Checkout System
+
 Snac-o-pia : AI checkout system
 
+---
 
-Introduction
-Evolution of Retail Automation – Traditional retail checkout systems relied on barcode scanning and manual billing. With computer vision and deep learning advancements, automated object detection has revolutionized the shopping experience.
+# Introduction
 
-Object Detection – AI-powered systems such as YOLOv8 allow for immediate product identification, removing the requirement for barcode scanning and decreasing checkout time in retail stores.
+### Evolution of Retail Automation
+Traditional retail checkout systems relied on barcode scanning and manual billing. With computer vision and deep learning advancements, automated object detection has revolutionized the shopping experience.
 
-Need for Efficient Billing Systems – Long queues, manual errors, and slow processing highlight the need for a fast, reliable, and fully automated billing solution, ensuring a seamless shopping experience.
+### Object Detection
+AI-powered systems such as YOLOv8 allow for immediate product identification, removing the requirement for barcode scanning and decreasing checkout time in retail stores.
 
-Problem Statement
+### Need for Efficient Billing Systems
+Long queues, manual errors, and slow processing highlight the need for a fast, reliable, and fully automated billing solution, ensuring a seamless shopping experience.
+
+---
+
+# Problem Statement
+
 The traditional retail billing process relies on manual barcode scanning, leading to inefficiencies such as long checkout lines, human errors, and dependency on intact barcodes. These limitations result in delays and inconvenience for both customers and cashiers.
 
 To address these challenges, Snack-O-Pia introduces an AI-powered smart billing system using YOLOv8 for object detection. By identifying products through a live camera feed and retrieving price details from a database, the system automates the billing process, eliminating the need for barcode scanning and enhancing efficiency in retail transactions.
 
-Workflow
+---
+
+# Workflow
+
 The system follows this data stream process:
 
+```text
 Users upload a recorded video via the Web Interface
-Yolov8 analyzes frames to detect objects.
-Detected objects are connected to database entries.
-The bill is consistently updated and displayed on the user interface.
+        ↓
+YOLOv8 analyzes frames to detect objects
+        ↓
+Detected objects are connected to database entries
+        ↓
+The bill is consistently updated and displayed on the user interface
+```
 
+---
 
-Implementation
-Data Collection & Preprocessing
+# Implementation
+
+## Data Collection & Preprocessing
+
 Captured images of 8 snack items using a webcam:
 
-Each team member captured images of two different snack items from various angles.
-Diverse lighting conditions and backgrounds were ensured to improve model generalization.
-A total of 2307 images were collected to enhance the dataset's robustness.
-Used Roboflow for dataset augmentation & annotation:
+- Each team member captured images of two different snack items from various angles.
+- Diverse lighting conditions and backgrounds were ensured to improve model generalization.
+- A total of 2307 images were collected to enhance the dataset's robustness.
 
-Annotation: Manually labeled each snack item using Roboflow’s bounding box tool.
-Augmentation: Applied rotation, brightness adjustments, and flipping to increase dataset diversity.
-Exported dataset in YOLOv8-compatible format for training.
-Splitting the dataset into training, validation, and testing sets:
+### Used Roboflow for dataset augmentation & annotation
 
-Training Set: 70% of images for model learning.
-Validation Set: 20% of images for tuning hyperparameters.
-Testing Set: 10% of images for evaluating model performance.
+- Annotation: Manually labeled each snack item using Roboflow’s bounding box tool.
+- Augmentation: Applied rotation, brightness adjustments, and flipping to increase dataset diversity.
+- Exported dataset in YOLOv8-compatible format for training.
+
+### Splitting the dataset
+
+- Training Set: 70%
+- Validation Set: 20%
+- Testing Set: 10%
+
 Ensured a balanced distribution of each snack item in all sets.
-Model Training with YOLOv8 on Google Colab
-Utilized Google Colab for Training the YOLOv8 Model: Leveraged cloud-based GPU resources to efficiently train YOLOv8 using the dataset from Roboflow.
 
-Performed Training for 300 Epochs with a Dataset from Roboflow: Model trained for 300 iterations to ensure higher accuracy and optimal object detection capability.
+---
 
-Optimized Training by Adjusting Epochs, Batch Size, and Learning Rate: Tweaked hyperparameters like batch size, learning rate, and epochs for enhanced model performance.
+## Model Training with YOLOv8 on Google Colab
 
-Generated Confusion Matrix to Analyze Detection Accuracy: Created a confusion matrix to visualize misclassifications and evaluate precision and recall rates
+- Utilized Google Colab for training the YOLOv8 model using cloud-based GPU resources.
+- Performed training for 300 epochs to achieve better accuracy.
+- Optimized performance by adjusting:
+  - Epochs
+  - Batch Size
+  - Learning Rate
+- Generated a confusion matrix to analyze detection accuracy.
 
-Web Interface & User Interaction
-Flask-Based Web Application: Flask was chosen as the backend framework to handle communication between the YOLOv8 model and the front-end.The detection results are processed after being uploaded. The Flask app hosts a local web server where users can view detected products and their prices.
+---
 
-Displaying Detected Products & Prices: When the YOLOv8 model detects an item, its name and price are retrieved from the database (MySQL).
+## Web Interface & User Interaction
 
-Front-End Design Using HTML, CSS: HTML structures the web page layout.CSS & Bootstrap are used to create a clean, responsive design.
+### Flask-Based Web Application
 
-Database & Billing System
-Used MySQL for product storage & billing calculations. The database stores product names, IDs, and prices, ensuring accurate retrieval and efficient calculation of total billing amounts.
+Flask was chosen as the backend framework to handle communication between the YOLOv8 model and the front-end.
 
-The total cost is automatically updated when new items are added when the threshold is passed. If there are multiple instances of an item, the systemdynamically updates the total bill.
+### Features
 
-Final Integration & Testing
-Integrated object detection, web interface, and database to ensure smooth real-time interaction and accurate billing.
-Checked database reliability by testing multiple transactions to confirm proper item storage and retrieval.
-Ensured seamless synchronization between the YOLOv8 model and the billing system to prevent miscalculations.
-Checked the integration of OpenCV for smooth video processing without lag during object recognition.
-Validated UI functionality to display detected products and total cost dynamically without manual updates.
-Result
-1.Successful Integration: The YOLOv8 model successfully detected snack items in real time.The Flask-based web interface efficiently displayed detected items and their prices.
+- Detection results are processed after video upload.
+- The Flask app hosts a local web server where users can view detected products and their prices.
+- Product names and prices are retrieved from the MySQL database.
+- Front-end designed using HTML, CSS, and Bootstrap for responsiveness.
 
-2. Accuracy and Efficiency: Model trained on 2307 images achieved high accuracy in object detection. The confusion matrix showed minimal misclassification, improving billing precision.
+---
 
-3. Smooth User Experience: The real-time system reduced checkout time significantly compared to manual barcode scanning. The total bill updated dynamically as new items were detected.
+## Database & Billing System
 
-4. Challenges Identified: Detection accuracy was affected by poor lighting conditions.Overlapping objects sometimes led to misclassification.
+Used MySQL for product storage and billing calculations.
 
-Conclusion
-The Snack-O-Pia project successfully demonstrates the potential of AI-driven automation in retail billing. By leveraging YOLOv8 for real-time object detection, Roboflow for dataset preparation, and Flask for deployment, the system effectively eliminates the need for barcode scanning, streamlining the checkout process. The integration of OpenCV for real-time image processing and DBMS for automated invoicing ensures accurate and efficient billing.
+### Database Stores
 
-This project addresses key retail challenges such as long checkout queues, manual errors, and inefficiencies in billing systems. Our implementation showcases the feasibility of AI-powered automation in retail environments, offering a scalable and cost-effective alternative to traditional billing methods.
+- Product Names
+- Product IDs
+- Product Prices
 
-Despite its success, challenges like lighting variations, overlapping object detections, and dataset limitations were observed. However, these can be mitigated with further optimizations in model training and dataset diversity.
+### Billing Functionalities
 
-Future Scope
-Enhanced Object Recognition: Improving the model with a larger dataset covering a broader range of products.Implementing transfer learning to refine detection accuracy for varied retail environments.
-Integration with Payment Gateways: Adding an automatic payment system using UPI, credit cards, or mobile wallets for seamless transactions.
-Multi-Camera Setup: Utilizing multiple cameras to expand detection coverage and eliminate blind spots.
-Edge AI and IoT Implementation: Deploying the model on low-power edge devices (e.g., Raspberry Pi, Jetson Nano) for a cost-effective, detection system without reliance on cloud computing.
-Smart Inventory Management: Connecting with inventory databases to update stock levels automatically as purchases are made
+- Automatic bill calculation
+- Dynamic total cost updates
+- Multiple item quantity handling
+
+---
+
+## Final Integration & Testing
+
+Integrated object detection, web interface, and database systems for smooth real-time interaction.
+
+### Testing Included
+
+- Database reliability testing
+- Transaction validation
+- OpenCV integration testing
+- UI functionality checks
+- Real-time synchronization testing
+
+---
+
+# Result
+
+## ✅ Successful Integration
+
+- YOLOv8 successfully detected snack items in real time.
+- Flask-based web interface efficiently displayed detected products and prices.
+
+## ✅ Accuracy and Efficiency
+
+- Model trained on 2307 images achieved high detection accuracy.
+- Confusion matrix showed minimal misclassification.
+
+## ✅ Smooth User Experience
+
+- Reduced checkout time significantly.
+- Dynamic billing updated automatically as items were detected.
+
+## ⚠️ Challenges Identified
+
+- Poor lighting conditions affected accuracy.
+- Overlapping objects sometimes caused misclassification.
+
+---
+
+# Conclusion
+
+The Snack-O-Pia project successfully demonstrates the potential of AI-driven automation in retail billing.
+
+By leveraging:
+
+- YOLOv8 for object detection
+- Roboflow for dataset preparation
+- Flask for deployment
+- OpenCV for image processing
+- MySQL for billing and storage
+
+the system effectively eliminates the need for barcode scanning and streamlines the checkout process.
+
+The project addresses major retail challenges such as:
+
+- Long checkout queues
+- Manual billing errors
+- Slow transaction processing
+
+Although challenges like lighting variation and overlapping object detection remain, future optimizations can further improve the system.
+
+---
+
+# Future Scope
+
+- Enhanced object recognition with larger datasets
+- Transfer learning for improved detection accuracy
+- Integration with payment gateways (UPI, cards, wallets)
+- Multi-camera setup for wider detection coverage
+- Edge AI deployment using Raspberry Pi or Jetson Nano
+- Smart inventory management integration
+
+---
+
+# 👨‍💻 Authors
+
+Developed as an AI-powered retail automation project using Computer Vision and Deep Learning technologies.
