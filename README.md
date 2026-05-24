@@ -1,4 +1,4 @@
-# 🍫 Snack-O-Pia : AI Checkout System
+# Snack-O-Pia : AI Checkout System
 
 Snac-o-pia : AI checkout system
 
@@ -185,6 +185,3 @@ Although challenges like lighting variation and overlapping object detection rem
 
 ---
 
-# 👨‍💻 Authors
-
-Developed as an AI-powered retail automation project using Computer Vision and Deep Learning technologies.
